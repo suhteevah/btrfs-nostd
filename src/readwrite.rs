@@ -9,9 +9,24 @@
 //! Implement the `BlockDevice` trait for your storage backend, then:
 //!
 //! ```rust,no_run
-//! use btrfs_nostd::{BtrFs, BlockDevice};
+//! use btrfs_nostd::{BtrFs, BlockDevice, BtrfsError};
 //!
-//! let fs = BtrFs::mount(my_device).expect("mount failed");
+//! struct MyDevice { /* your storage backend */ }
+//!
+//! impl BlockDevice for MyDevice {
+//!     fn read_bytes(&self, offset: u64, buf: &mut [u8]) -> Result<(), BtrfsError> {
+//!         // Read from your block device at the given byte offset
+//!         todo!()
+//!     }
+//!
+//!     fn write_bytes(&self, offset: u64, buf: &[u8]) -> Result<(), BtrfsError> {
+//!         // Write to your block device at the given byte offset
+//!         todo!()
+//!     }
+//! }
+//!
+//! let device = MyDevice { /* ... */ };
+//! let mut fs = BtrFs::mount(device).expect("mount failed");
 //! let data = fs.read_file(b"/hello.txt").expect("read failed");
 //! fs.write_file(b"/output.txt", &data).expect("write failed");
 //! ```
